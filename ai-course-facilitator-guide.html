@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitator Guide — Understanding AI · City of Boston</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --charles:#091F2F;
+    --charles-2:#0C2639;
+    --optimistic:#1871BD;
+    --optimistic-bright:#51ACFF;
+    --red:#FB4D42;
+    --grey-dark:#58585B;
+    --grey-mid:#D2D2D2;
+    --grey-line:#E0E0E0;
+    --grey-bg:#F2F2F2;
+    --serif:'Lora', Georgia, serif;
+    --sans:'Montserrat', Arial, sans-serif;
+    --radius:6px;
+    --maxw:960px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0; font-family:var(--serif); color:var(--charles); background:var(--white); line-height:1.6; font-size:16.5px;
+  }
+  h1,h2,h3,h4,nav a,button,.btn,.mono{ font-family:var(--sans); }
+  .skip-link{ position:absolute; left:-9999px; top:0; background:var(--red); color:#fff; padding:10px 16px; z-index:200; font-family:var(--sans); font-weight:700; }
+  .skip-link:focus{ left:8px; top:8px; }
+  a{ color:var(--optimistic); }
+  a:focus, button:focus, input:focus, textarea:focus, select:focus, summary:focus{
+    outline:3px solid var(--optimistic-bright); outline-offset:2px;
+  }
+  .container{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- HEADER ---------- */
+  header.site-header{ position:sticky; top:0; z-index:100; background:var(--white); border-bottom:1px solid var(--grey-line); }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; padding:12px 24px; max-width:var(--maxw); margin:0 auto; gap:16px; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--charles); }
+  .brand-mark{ width:38px; height:38px; background:var(--charles); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; border-bottom:3px solid var(--red); flex-shrink:0; }
+  .brand-text{ font-weight:800; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; line-height:1.3; }
+  .brand-text span{ display:block; font-weight:500; color:var(--grey-dark); font-size:11px; text-transform:none; letter-spacing:normal; }
+  .facilitator-tag{
+    background:var(--red); color:#fff; font-family:var(--sans); font-weight:800; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:0.08em; padding:3px 8px; border-radius:3px; margin-left:8px; vertical-align:middle;
+  }
+  nav.top-nav{ display:flex; gap:2px; overflow-x:auto; scrollbar-width:thin; }
+  nav.top-nav a{ white-space:nowrap; text-decoration:none; color:var(--charles); font-weight:700; font-size:11.5px; letter-spacing:0.03em; text-transform:uppercase; padding:8px 9px; border-bottom:3px solid transparent; }
+  nav.top-nav a:hover, nav.top-nav a.active{ border-bottom-color:var(--red); color:var(--optimistic); }
+
+  /* ---------- HERO ---------- */
+  .hero{ background:var(--charles); color:#fff; padding:56px 24px 48px; background-image:radial-gradient(circle at 88% 6%, rgba(24,113,189,0.35), transparent 55%); }
+  .hero-inner{ max-width:var(--maxw); margin:0 auto; }
+  .eyebrow{ font-family:var(--sans); text-transform:uppercase; letter-spacing:0.12em; font-size:12px; color:var(--optimistic-bright); font-weight:700; margin:0 0 14px; }
+  .hero h1{ font-family:var(--sans); font-weight:800; text-transform:uppercase; font-size:clamp(28px,4.8vw,46px); line-height:1.12; margin:0 0 16px; max-width:18ch; }
+  .hero h1 .underline{ display:inline-block; position:relative; }
+  .hero h1 .underline::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:6px; background:var(--red); border-radius:3px; }
+  .hero p.lede{ font-family:var(--serif); font-size:18px; color:#dbe6ee; max-width:58ch; margin:0 0 26px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{ font-weight:700; text-transform:uppercase; letter-spacing:0.04em; font-size:13px; padding:14px 22px; border-radius:4px; text-decoration:none; display:inline-block; border:2px solid transparent; cursor:pointer; font-family:var(--sans); }
+  .btn-primary{ background:var(--optimistic); color:#fff; }
+  .btn-primary:hover{ background:#135d99; }
+  .btn-outline{ background:transparent; color:#fff; border-color:#fff; }
+  .btn-outline:hover{ background:rgba(255,255,255,0.12); }
+
+  section{ padding:52px 24px; }
+  section.alt{ background:var(--grey-bg); }
+  .section-head{ max-width:74ch; margin:0 0 30px; }
+  .kicker{ font-family:var(--sans); font-weight:700; text-transform:uppercase; letter-spacing:0.1em; font-size:12px; color:var(--optimistic); margin:0 0 8px; }
+  h2.section-title{ font-family:var(--sans); font-weight:800; text-transform:uppercase; font-size:clamp(21px,3.2vw,30px); color:var(--charles); margin:0 0 12px; position:relative; padding-bottom:12px; }
+  h2.section-title::after{ content:""; position:absolute; left:0; bottom:0; width:56px; height:4px; background:var(--red); border-radius:2px; }
+  .section-dek{ color:var(--grey-dark); font-size:16.5px; max-width:68ch; }
+  h3.sub{ font-family:var(--sans); font-size:13.5px; text-transform:uppercase; letter-spacing:0.05em; margin:30px 0 14px; color:var(--charles); }
+
+  .grid{ display:grid; gap:16px; }
+  .grid.cols-2{ grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .grid.cols-3{ grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+  .card{ background:#fff; border:1px solid var(--grey-line); border-radius:var(--radius); padding:18px 20px; }
+  .card h4{ margin:0 0 6px; font-size:14px; text-transform:uppercase; letter-spacing:0.03em; color:var(--charles); font-family:var(--sans); }
+  .card p{ margin:0; color:var(--grey-dark); font-size:15px; }
+
+  .checklist{ list-style:none; padding:0; margin:0; display:grid; gap:9px; }
+  .checklist li{ display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--grey-line); border-radius:var(--radius); padding:13px 16px; }
+  .checklist input[type=checkbox]{ width:19px; height:19px; margin-top:2px; accent-color:var(--optimistic); flex-shrink:0; }
+  .checklist label{ font-size:15px; }
+  .checklist li.done{ background:#f4faf6; border-color:#bcdfc9; }
+  .checklist li.done label{ text-decoration:line-through; color:var(--grey-dark); }
+
+  .script-box{ background:var(--charles); color:#eaf1f6; padding:22px 26px; border-radius:var(--radius); margin:0 0 20px; font-family:var(--serif); font-size:16px; }
+  .script-box strong{ display:block; font-family:var(--sans); text-transform:uppercase; font-size:12px; letter-spacing:0.08em; color:var(--optimistic-bright); margin-bottom:8px; }
+  .script-box em{ font-style:italic; color:#fff; }
+
+  .rule-box{ background:var(--red); color:#fff; padding:18px 22px; border-radius:var(--radius); margin:18px 0; font-family:var(--sans); }
+  .rule-box .label{ text-transform:uppercase; font-weight:800; font-size:12px; letter-spacing:0.1em; opacity:0.9; margin-bottom:6px; }
+  .rule-box p{ font-family:var(--serif); font-size:16px; margin:0; font-weight:400; }
+
+  /* ---------- SEGMENT ACCORDIONS ---------- */
+  .segment{ background:#fff; border:1px solid var(--grey-line); border-radius:var(--radius); margin-bottom:14px; overflow:hidden; }
+  .segment > summary{
+    cursor:pointer; list-style:none; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px;
+    font-family:var(--sans); font-weight:800; text-transform:uppercase; font-size:13.5px; color:var(--charles); background:var(--grey-bg);
+  }
+  .segment > summary::-webkit-details-marker{ display:none; }
+  .segment > summary .meta{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .seg-time{ background:var(--optimistic); color:#fff; font-size:11px; padding:4px 9px; border-radius:20px; font-weight:700; text-transform:none; letter-spacing:0.02em; }
+  .segment > summary .chev{ color:var(--optimistic); font-size:18px; transition:transform .15s ease; }
+  .segment[open] > summary .chev{ transform:rotate(45deg); }
+  .segment-body{ padding:18px 22px 24px; display:grid; gap:14px; }
+  .seg-row{ display:grid; grid-template-columns:130px 1fr; gap:14px; align-items:start; padding:10px 0; border-bottom:1px solid var(--grey-line); }
+  .seg-row:last-child{ border-bottom:none; }
+  .seg-row .k{ font-family:var(--sans); font-weight:800; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--optimistic); }
+  .seg-row .v{ font-size:15px; color:var(--charles); }
+  .seg-row.watch .k{ color:var(--red); }
+  @media (max-width:600px){ .seg-row{ grid-template-columns:1fr; } }
+
+  table.mini-table{ width:100%; border-collapse:collapse; background:#fff; border-radius:var(--radius); overflow:hidden; }
+  table.mini-table th{ background:var(--charles); color:#fff; font-family:var(--sans); text-transform:uppercase; font-size:11.5px; letter-spacing:0.04em; padding:11px 13px; text-align:left; }
+  table.mini-table td{ padding:11px 13px; border-bottom:1px solid var(--grey-line); font-size:14.5px; vertical-align:top; }
+  table.mini-table tr:last-child td{ border-bottom:none; }
+  .table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+  /* ---------- TIMER ---------- */
+  .timer-panel{ background:var(--charles); color:#fff; border-radius:var(--radius); padding:26px; }
+  .timer-display{ display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  .timer-clock{ font-family:var(--sans); font-weight:800; font-size:clamp(40px,8vw,64px); letter-spacing:0.02em; font-variant-numeric:tabular-nums; }
+  .timer-seg-name{ font-family:var(--sans); text-transform:uppercase; letter-spacing:0.05em; font-size:13px; color:var(--optimistic-bright); }
+  .timer-controls{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .timer-controls button{
+    font-family:var(--sans); font-weight:700; text-transform:uppercase; font-size:12.5px; letter-spacing:0.03em;
+    padding:11px 18px; border-radius:4px; border:2px solid var(--optimistic); background:var(--optimistic); color:#fff; cursor:pointer;
+  }
+  .timer-controls button.secondary{ background:transparent; color:#fff; border-color:rgba(255,255,255,0.5); }
+  .timer-controls button:disabled{ opacity:0.4; cursor:not-allowed; }
+  .timer-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .timer-list li{
+    display:flex; justify-content:space-between; align-items:center; padding:9px 12px; border-radius:4px; font-size:14px;
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+  }
+  .timer-list li.active-seg{ background:var(--optimistic); border-color:var(--optimistic); font-weight:700; }
+  .timer-list li .dur{ font-family:var(--sans); font-size:12px; color:var(--optimistic-bright); }
+  .timer-list li.active-seg .dur{ color:#fff; }
+  .timer-total{ margin-top:14px; font-size:13px; color:#cdd9e2; }
+
+  .print-btn{
+    font-family:var(--sans); font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:0.03em;
+    padding:10px 16px; border-radius:4px; border:2px solid var(--charles); background:#fff; color:var(--charles); cursor:pointer;
+  }
+
+  .callout{ background:var(--white); border:2px solid var(--charles); border-radius:var(--radius); padding:20px 24px; margin:22px 0; }
+  .callout .label{ font-family:var(--sans); text-transform:uppercase; font-weight:800; font-size:12px; letter-spacing:0.08em; color:var(--red); margin-bottom:8px; }
+
+  /* ---------- DEBRIEF FORM ---------- */
+  .debrief-card{ background:#fff; border:1px solid var(--grey-line); border-radius:var(--radius); padding:22px 24px; }
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-family:var(--sans); font-size:12px; font-weight:700; color:var(--charles); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.03em; }
+  .field input, .field textarea, .field select{
+    width:100%; padding:10px 12px; border:1px solid var(--grey-mid); border-radius:4px; font-family:var(--serif); font-size:15px; color:var(--charles); background:#fff;
+  }
+  .field textarea{ min-height:70px; resize:vertical; }
+  .debrief-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .debrief-actions button{
+    font-family:var(--sans); font-weight:700; font-size:12.5px; text-transform:uppercase; letter-spacing:0.03em;
+    padding:11px 18px; border-radius:4px; border:2px solid var(--optimistic); background:var(--optimistic); color:#fff; cursor:pointer;
+  }
+  .debrief-actions button.copy-btn{ background:#fff; color:var(--charles); border-color:var(--grey-mid); }
+  .debrief-output textarea{ width:100%; min-height:140px; background:var(--grey-bg); border:1px dashed var(--grey-mid); font-family:var(--serif); font-size:14px; padding:12px; border-radius:4px; color:var(--charles); margin-top:14px; }
+  .status{ font-family:var(--sans); font-size:12px; color:var(--optimistic); font-weight:700; margin-top:6px; min-height:16px; }
+
+  footer{ background:var(--charles-2); color:#c7d3db; padding:36px 24px 30px; font-size:13.5px; }
+  footer .container{ display:flex; flex-direction:column; gap:8px; }
+  footer strong{ color:#fff; }
+  footer a{ color:var(--optimistic-bright); }
+
+  @media print{
+    header, .hero-actions, .timer-panel, .debrief-actions, .print-btn, footer, nav.top-nav{ display:none !important; }
+    .hero{ background:#fff !important; color:#000 !important; }
+    .hero h1{ color:#000 !important; }
+    .hero p.lede{ color:#333 !important; }
+    section{ padding:16px 0 !important; break-inside:avoid; }
+    .segment{ break-inside:avoid; }
+    .segment > summary{ background:#eee !important; }
+    body{ font-size:12px; }
+  }
+
+  @media (max-width:640px){
+    .header-inner{ flex-wrap:wrap; }
+    nav.top-nav{ width:100%; order:3; padding-top:8px; border-top:1px solid var(--grey-line); }
+    section{ padding:38px 18px; }
+    .hero{ padding:42px 18px 36px; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-text">Understanding AI<span>City of Boston · Digital Equity</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Section navigation">
+      <a href="#before">Before session</a>
+      <a href="#day-of">Day of</a>
+      <a href="#opening">Opening</a>
+      <a href="#segments">Segment guide</a>
+      <a href="#situations">Common situations</a>
+      <a href="#timer">Session timer</a>
+      <a href="#closing">Closing</a>
+      <a href="#debrief">Debrief</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Instructor guide<span class="facilitator-tag">Facilitator</span></p>
+    <h1>Everything you need to <span class="underline">run the room.</span></h1>
+    <p class="lede">A companion for anyone delivering the "Understanding AI" course for job seekers — prep checklists, segment-by-segment cheat sheets, scripts, a live session timer, and a one-tap debrief note.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#before">Start prep checklist</a>
+      <a class="btn btn-outline" href="#timer">Open session timer</a>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+  <!-- BEFORE THE SESSION -->
+  <section id="before">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">At least 48 hours out</p>
+        <h2 class="section-title">Before the session</h2>
+        <p class="section-dek">Confirm these with the host organization. Check them off as you go — nothing here is saved after you close the page.</p>
+      </div>
+      <ul class="checklist" id="before-list"></ul>
+
+      <h3 class="sub">What to bring</h3>
+      <ul class="checklist" id="bring-list"></ul>
+    </div>
+  </section>
+
+  <!-- DAY OF -->
+  <section id="day-of" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">15 minutes before start</p>
+        <h2 class="section-title">When you arrive</h2>
+      </div>
+      <ul class="checklist" id="dayof-list"></ul>
+      <div class="callout">
+        <p class="label">Reminder</p>
+        <p style="margin:0;">Do not log in with personal credentials in front of participants. Set up a free demo account or use an incognito window.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPENING -->
+  <section id="opening">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">2 minutes</p>
+        <h2 class="section-title">Opening the session</h2>
+        <p class="section-dek">The show-of-hands opener. Don't skip it — it's two minutes that saves you from pitching to the wrong level.</p>
+      </div>
+
+      <div class="script-box">
+        <strong>Say this</strong>
+        <em>"Before we start, just so we know where everyone is coming from — raise your hand if you have ever used an AI tool: Gemini, ChatGPT, Siri, Google Assistant, Claude, anything like that."</em>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card"><h4>Most hands stay down</h4><p>Slow down during the live demo, use simpler language, and spend more time on the basics.</p></div>
+        <div class="card"><h4>Most hands go up</h4><p>Move a little faster through the intro and spend more time on hands-on practice.</p></div>
+      </div>
+
+      <div class="script-box" style="margin-top:18px;">
+        <strong>Then say</strong>
+        <em>"By the end of this session you will know what AI is, how to use it safely, and how to put it to work for you."</em>
+      </div>
+
+      <h3 class="sub">The live demo</h3>
+      <p style="color:var(--grey-dark); margin-top:-6px;">Run this at the start of the hands-on block, before participants try anything themselves.</p>
+      <ol style="padding-left:20px; color:var(--charles);">
+        <li style="margin-bottom:10px;">Open the tool on screen (Claude or Gemini), show the interface, point out where you type.</li>
+        <li style="margin-bottom:10px;">Type a simple, non-personal question out loud — e.g. "What are some good questions to ask in a job interview?" or "How do I know if this email is a scam?"</li>
+        <li style="margin-bottom:10px;">Read the response aloud and point out what's good, and what might need editing.</li>
+        <li style="margin-bottom:10px;">Then show a bad result: type something vague like "help me" and show how the response is less useful.</li>
+        <li>Say: <strong>"The more specific you are, the better the answer."</strong> That message you type is called a <strong>prompt</strong>.</li>
+      </ol>
+
+      <div class="rule-box">
+        <div class="label">Before participants type anything</div>
+        <p>"One rule before we start: do not type your real full name, your address, your Social Security number, your phone number, or any passwords into this tool. Use 'I' when you talk about yourself, or make up a name. We'll talk more about why in a few minutes."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENT GUIDE -->
+  <section id="segments" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">90–120 minute session</p>
+        <h2 class="section-title">Segment-by-segment guide</h2>
+        <p class="section-dek">Content, goal, what to watch for, and what to do if the group looks lost — for every segment.</p>
+      </div>
+      <div id="segment-mount"></div>
+    </div>
+  </section>
+
+  <!-- COMMON SITUATIONS -->
+  <section id="situations">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Reference</p>
+        <h2 class="section-title">Handling common situations</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="mini-table">
+          <thead><tr><th>Situation</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>A participant shares personal info in the AI tool</td><td>"Remember we're keeping personal details out of the tool for now. Try using 'I' instead of your name." Don't single them out — make it a reminder to the whole group.</td></tr>
+            <tr><td>Someone doesn't have a device</td><td>Pair them with another participant, or have them watch your screen and call out suggestions. They can still participate fully.</td></tr>
+            <tr><td>Someone doesn't have a LinkedIn account</td><td>Direct them to the alternative exercise: drafting a 3-sentence professional intro for email or networking. It's on the take-home sheet.</td></tr>
+            <tr><td>"AI is going to take my job"</td><td>"That's a real concern, and it makes sense to feel that way. What we know is that people who use AI tend to be more competitive, not less. That's exactly why we're here today."</td></tr>
+            <tr><td>The AI tool gives a wrong or strange answer</td><td>Teaching moment: "This is actually a great example of what we call a hallucination. The AI made something up or got it wrong. This is why you always read before you send."</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:22px;">
+        <p class="label">If the session is running long</p>
+        <p style="margin:0;">Skip to the most relevant exercises for that group. Remind participants that the full exercise set is on their take-home sheet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section id="timer" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Live tool</p>
+        <h2 class="section-title">Session timer</h2>
+        <p class="section-dek">Tracks each segment in order. Start it when you open the session — it counts down and moves to the next segment automatically. Times are editable if your session runs shorter or longer.</p>
+      </div>
+      <div class="timer-panel">
+        <div class="timer-display">
+          <div>
+            <div class="timer-seg-name" id="timer-seg-name">Ready to start</div>
+            <div class="timer-clock" id="timer-clock">00:00</div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button id="timer-start">Start</button>
+          <button id="timer-pause" class="secondary" disabled>Pause</button>
+          <button id="timer-next" class="secondary">Skip to next</button>
+          <button id="timer-reset" class="secondary">Reset all</button>
+        </div>
+        <ul class="timer-list" id="timer-list"></ul>
+        <p class="timer-total" id="timer-total"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="closing">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Last 5–10 minutes</p>
+        <h2 class="section-title">Closing the session</h2>
+      </div>
+
+      <div class="script-box">
+        <strong>Closing script</strong>
+        <em>"What is one thing you will try this week?" — let 2 to 3 people share. Then: "Take the sheet on your table. It has all 12 exercises you can do at home, plus links to free tools. And please fill out the feedback form before you leave. It's anonymous and takes about 3 minutes."</em>
+      </div>
+
+      <h3 class="sub">Before participants leave</h3>
+      <ul class="checklist" id="closing-list"></ul>
+    </div>
+  </section>
+
+  <!-- DEBRIEF -->
+  <section id="debrief" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">After the session</p>
+        <h2 class="section-title">Send a debrief note to your program lead</h2>
+        <p class="section-dek">Fill this in right after the session while it's fresh. It builds a short note you can copy and paste into email or Slack.</p>
+      </div>
+      <div class="debrief-card">
+        <div class="field"><label for="d-count">Approximate number of participants</label><input id="d-count" type="text" placeholder="e.g. 14"></div>
+        <div class="field"><label for="d-exercises">Which exercises you ran in the room</label><input id="d-exercises" type="text" placeholder="e.g. Exercises 1, 2, 3, 5, 9"></div>
+        <div class="field"><label for="d-questions">Questions that came up you weren't sure how to answer</label><textarea id="d-questions" placeholder="Optional"></textarea></div>
+        <div class="field"><label for="d-notes">Anything that surprised you, or how the group calibrated</label><textarea id="d-notes" placeholder="Optional"></textarea></div>
+        <div class="field"><label for="d-forms">Feedback forms collected?</label>
+          <select id="d-forms"><option value="Yes, all collected">Yes, all collected</option><option value="Some collected">Some collected</option><option value="None collected">None collected</option></select>
+        </div>
+        <div class="field"><label for="d-photos">Photos taken?</label>
+          <select id="d-photos"><option value="Yes">Yes</option><option value="No">No</option></select>
+        </div>
+        <div class="debrief-actions">
+          <button type="button" id="d-build">Build my debrief note</button>
+        </div>
+        <div class="debrief-output" hidden id="d-output">
+          <textarea readonly id="d-textarea" aria-label="Debrief note, ready to copy"></textarea>
+          <div class="debrief-actions">
+            <button type="button" class="copy-btn" id="d-copy">Copy note</button>
+            <button type="button" class="copy-btn" onclick="window.print()">Print this page</button>
+          </div>
+          <p class="status" id="d-status" role="status"></p>
+        </div>
+      </div>
+
+      <h3 class="sub">Feedback form questions, for reference</h3>
+      <div class="grid cols-2">
+        <div class="card"><h4>1. Overall usefulness</h4><p>Not useful → Extremely useful</p></div>
+        <div class="card"><h4>2. Prior AI familiarity</h4><p>Never used → Use regularly</p></div>
+        <div class="card"><h4>3. Pace</h4><p>Too slow / Just right / Too fast / Mixed</p></div>
+        <div class="card"><h4>4–6. Open response</h4><p>Most useful part, what was confusing, what they want more of</p></div>
+        <div class="card"><h4>7. Would recommend?</h4><p>Yes / No / Maybe</p></div>
+        <div class="card"><h4>8. What will they try</h4><p>Open response, on their own after today</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Understanding AI — Facilitator Guide</strong>
+    <span>Built from the "Understanding AI: A Course for Job Seekers" curriculum for the City of Boston Digital Equity Fellowship.</span>
+    <span>Free to replicate. Adapt timing and language to your group.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+
+  function esc(s){ return (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+  // ---------- active nav ----------
+  const navLinks = document.querySelectorAll('nav.top-nav a');
+  const navSections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+        }
+      });
+    }, {rootMargin:'-40% 0px -50% 0px'});
+    navSections.forEach(s => obs.observe(s));
+  }
+
+  // ---------- checklists ----------
+  function buildChecklist(mountId, items, prefix){
+    const list = document.getElementById(mountId);
+    items.forEach((text, i) => {
+      const li = document.createElement('li');
+      const id = prefix + '-' + i;
+      li.innerHTML = `<input type="checkbox" id="${id}"><label for="${id}">${esc(text)}</label>`;
+      const cb = li.querySelector('input');
+      cb.addEventListener('change', () => li.classList.toggle('done', cb.checked));
+      list.appendChild(li);
+    });
+  }
+
+  buildChecklist('before-list', [
+    "How many participants are expected? (provided by the organization)",
+    "Is there a projector or large screen? Can you connect your laptop?",
+    "Is there Wi-Fi? Get the network name and password in advance.",
+    "Is the room set up with tables (preferred) or theater-style seating?",
+    "Any participants with accessibility needs (hearing, vision, mobility)?",
+    "Will participants have their own devices, or will it be instructor-led demo only?"
+  ], 'before');
+
+  buildChecklist('bring-list', [
+    "Take-home sheets, one per participant plus a few extras (plus QR code / link)",
+    "Feedback forms, one per participant (plus QR code / link)",
+    "Your laptop, charger, and any display adapters (HDMI, USB-C)",
+    "A backup plan if the projector fails — the presentation link, and printed slides"
+  ], 'bring');
+
+  buildChecklist('dayof-list', [
+    "Test the projector or screen connection",
+    "Open the AI tool (Claude, Gemini, or ChatGPT) and confirm it loads",
+    "Set up a free demo account, or use an incognito window",
+    "Arrange the room so participants can see the screen clearly",
+    "Have take-home sheets printed and ready",
+    "Have the feedback form link or QR code ready to send — hand out at the end, not the start"
+  ], 'dayof');
+
+  buildChecklist('closing-list', [
+    "Hand out the take-home sheet and the feedback form QR code / link at the same time",
+    "Remind the group the feedback form is anonymous and takes about 3 minutes",
+    "Collect feedback forms before participants leave",
+    "Circulate the room during the last few minutes for anyone who seemed lost"
+  ], 'closing');
+
+  // ---------- segment guide ----------
+  const segments = [
+    {
+      time:"12 min", title:"Segment 1 — What is AI?",
+      rows:[
+        ["Content", "The Big Idea · The Pattern-Learning Dog example · Myth vs. Reality · What AI Can Do For You"],
+        ["Goal", "Participants leave with a plain-language understanding of what AI is and isn't."],
+        ["Watch for", "Participants assuming AI knows everything, or asking overly complex questions. Address early: AI is capable, but makes mistakes."],
+        ["If lost", "\"Think of it like autocomplete on your phone, but much more powerful. It learned by reading a huge amount of text and learned to respond like a person.\""],
+        ["Key message", "AI is a tool — like a calculator or a search engine. You are still in charge."]
+      ]
+    },
+    {
+      time:"8 min", title:"Segment 2 — AI in daily life",
+      rows:[
+        ["Content", "The Big Idea · AI You Encounter Every Day · Show of Hands Activity"],
+        ["Goal", "Participants recognize that AI is already part of their daily life."],
+        ["Watch for", "Keep it fast and light — this is a warm-up, not a deep dive."],
+        ["Optional", "This overlaps with Segment 1. If time is tight, fold these examples in and cut this to 4–5 minutes."]
+      ]
+    },
+    {
+      time:"10 min", title:"Segment 3 — Privacy and your data",
+      rows:[
+        ["Content", "The Big Idea · Types of Data Your Devices Collect · Five Habits That Protect You · optional phone-permissions activity"],
+        ["Goal", "Participants know exactly what not to share with AI tools, and leave with one memorable rule."],
+        ["Watch for", "Participants wanting to share personal details during the demo (name, address, work history). Gently redirect before they type."],
+        ["If lost", "Simplify to: \"Would you say this to a stranger on the street? If not, do not type it here.\""],
+        ["The one rule", "Never type: full name + address, Social Security number, passwords, or bank details into an AI tool."],
+        ["Reassure", "Using \"I\" instead of your name is fine. You can describe your situation without identifying yourself."]
+      ]
+    },
+    {
+      time:"10 min", title:"Segment 4 — Hallucinations, bias & misinformation",
+      rows:[
+        ["Content", "Why This Matters · Examples of hallucinations, bias, disinformation · The SIFT Method · Scam Warning Signs"],
+        ["Goal", "Participants understand AI can be wrong, and know what to do about it before sending anything to an employer."],
+        ["Watch for", "Participants becoming overly skeptical — \"So I can't trust anything it says?\" Balance is key: useful, but verify."],
+        ["If lost", "Show an example on screen and ask the group: \"Does this look right to you?\" Fact-check together."],
+        ["Job seeker angle", "Fake job listings are increasingly AI-generated. Red flags: vague descriptions, requests for personal info up front, salaries that seem too high."],
+        ["The rule", "S-I-F-T: Stop before you share. Investigate the source. Find other coverage. Trace the original claim. You are the editor."]
+      ]
+    },
+    {
+      time:"7–10 min", title:"Segment 5 — AI and the future of work",
+      rows:[
+        ["Content", "What Happens to Different Types of Work · Five Skills That Matter More Now · Free AI Tools · quick discussion"],
+        ["Goal", "Participants feel motivated, not scared. AI is a skill they can learn that makes them more competitive."],
+        ["Watch for", "Participants asking \"will AI replace me?\" Keep the tone forward-looking and empowering."],
+        ["If lost", "\"People who know how to use AI are more valuable right now, not less. That's exactly what we're practicing today.\""],
+        ["Keep it positive", "Don't dwell on jobs AI might replace. Focus on AI as a job search tool, a workplace skill, and an equalizer."]
+      ]
+    },
+    {
+      time:"35 min", title:"Segment 6 — Hands-on job search practice",
+      rows:[
+        ["Content", "What This Section Is About · What You Already Know Has Value · Ground Rules for talking to AI · 12 exercises plus 4 bonus"],
+        ["Goal", "Participants use AI on a real job search task and leave knowing they can do this on their own."],
+        ["In room", "Pick 5 of the 12 exercises only — running all 12 is not possible in 35 minutes. The rest go on the take-home sheet."],
+        ["Watch for", "Participants reading AI output without editing it. Remind them: \"Read it before you use it. Would you actually say this? Does it sound like you?\" Also watch for identifying personal information in prompts — gently redirect."]
+      ]
+    },
+    {
+      time:"5–10 min", title:"Wrap-up — Discussion and next steps",
+      rows:[
+        ["Goal", "Give participants a moment to catch up or ask questions. They leave with a take-home sheet, a completed feedback form, and one concrete thing to try."],
+        ["Watch for", "Q&A running long — set the expectation upfront: \"We have 3 minutes for questions. I'm also happy to chat individually after we close.\""],
+        ["If ahead of schedule", "Use the extra time to circulate the room and check in with anyone who seemed lost during exercises."]
+      ]
+    }
+  ];
+
+  function buildSegments(){
+    const mount = document.getElementById('segment-mount');
+    segments.forEach((seg, i) => {
+      const details = document.createElement('details');
+      details.className = 'segment';
+      if(i === 0) details.open = true;
+      const rowsHTML = seg.rows.map(([k,v]) => {
+        const watchClass = k.toLowerCase().includes('watch') ? ' watch' : '';
+        return `<div class="seg-row${watchClass}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`;
+      }).join('');
+      details.innerHTML = `
+        <summary>
+          <span class="meta"><span>${esc(seg.title)}</span></span>
+          <span class="meta"><span class="seg-time">${esc(seg.time)}</span><span class="chev" aria-hidden="true">+</span></span>
+        </summary>
+        <div class="segment-body">${rowsHTML}</div>
+      `;
+      mount.appendChild(details);
+    });
+  }
+  buildSegments();
+
+  // ---------- timer ----------
+  const timerSegments = [
+    {name:"Intro: Who is in the room?", seconds:2*60},
+    {name:"Segment 1: What Is AI?", seconds:12*60},
+    {name:"Segment 2: AI in Daily Life", seconds:8*60},
+    {name:"Segment 3: Privacy and Your Data", seconds:10*60},
+    {name:"Segment 4: Hallucinations, Bias & Misinformation", seconds:10*60},
+    {name:"Segment 5: AI and the Future of Work", seconds:8*60},
+    {name:"Segment 6: Hands-On Job Search Practice", seconds:35*60},
+    {name:"Buffer: Individual help", seconds:5*60},
+    {name:"Wrap-Up: Discussion and Next Steps", seconds:10*60}
+  ];
+  let currentIndex = 0;
+  let remaining = timerSegments[0].seconds;
+  let running = false;
+  let intervalId = null;
+
+  const clockEl = document.getElementById('timer-clock');
+  const nameEl = document.getElementById('timer-seg-name');
+  const listEl = document.getElementById('timer-list');
+  const totalEl = document.getElementById('timer-total');
+  const startBtn = document.getElementById('timer-start');
+  const pauseBtn = document.getElementById('timer-pause');
+  const nextBtn = document.getElementById('timer-next');
+  const resetBtn = document.getElementById('timer-reset');
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    const m = Math.floor(sec/60).toString().padStart(2,'0');
+    const s = Math.floor(sec%60).toString().padStart(2,'0');
+    return `${m}:${s}`;
+  }
+
+  function renderList(){
+    listEl.innerHTML = '';
+    const totalMin = timerSegments.reduce((a,s)=>a+s.seconds,0)/60;
+    timerSegments.forEach((seg, i) => {
+      const li = document.createElement('li');
+      if(i === currentIndex) li.classList.add('active-seg');
+      li.innerHTML = `<span>${esc(seg.name)}</span><span class="dur">${Math.round(seg.seconds/60)} min</span>`;
+      listEl.appendChild(li);
+    });
+    totalEl.textContent = `Total session time: about ${totalMin} minutes.`;
+  }
+
+  function renderClock(){
+    clockEl.textContent = fmt(remaining);
+    nameEl.textContent = timerSegments[currentIndex].name;
+  }
+
+  function tick(){
+    remaining -= 1;
+    if(remaining <= 0){
+      if(currentIndex < timerSegments.length - 1){
+        currentIndex += 1;
+        remaining = timerSegments[currentIndex].seconds;
+        renderList();
+      } else {
+        remaining = 0;
+        stopTimer();
+        nameEl.textContent = "Session complete";
+      }
+    }
+    renderClock();
+  }
+
+  function startTimer(){
+    if(running) return;
+    running = true;
+    startBtn.disabled = true;
+    pauseBtn.disabled = false;
+    intervalId = setInterval(tick, 1000);
+  }
+  function stopTimer(){
+    running = false;
+    startBtn.disabled = false;
+    pauseBtn.disabled = true;
+    clearInterval(intervalId);
+  }
+  function resetTimer(){
+    stopTimer();
+    currentIndex = 0;
+    remaining = timerSegments[0].seconds;
+    renderList();
+    renderClock();
+  }
+  function skipNext(){
+    if(currentIndex < timerSegments.length - 1){
+      currentIndex += 1;
+      remaining = timerSegments[currentIndex].seconds;
+      renderList();
+      renderClock();
+    }
+  }
+
+  startBtn.addEventListener('click', startTimer);
+  pauseBtn.addEventListener('click', stopTimer);
+  resetBtn.addEventListener('click', resetTimer);
+  nextBtn.addEventListener('click', skipNext);
+
+  renderList();
+  renderClock();
+
+  // ---------- debrief note builder ----------
+  const dBuild = document.getElementById('d-build');
+  const dOutput = document.getElementById('d-output');
+  const dTextarea = document.getElementById('d-textarea');
+  const dCopy = document.getElementById('d-copy');
+  const dStatus = document.getElementById('d-status');
+
+  dBuild.addEventListener('click', () => {
+    const count = document.getElementById('d-count').value.trim() || '(not noted)';
+    const exercises = document.getElementById('d-exercises').value.trim() || '(not noted)';
+    const questions = document.getElementById('d-questions').value.trim() || 'None noted.';
+    const notes = document.getElementById('d-notes').value.trim() || 'None noted.';
+    const forms = document.getElementById('d-forms').value;
+    const photos = document.getElementById('d-photos').value;
+
+    dTextarea.value =
+`Session debrief — Understanding AI (Job Seekers)
+
+Approximate participants: ${count}
+Exercises run in the room: ${exercises}
+Feedback forms collected: ${forms}
+Photos taken: ${photos}
+
+Questions I wasn't sure how to answer:
+${questions}
+
+What surprised me / how the group calibrated:
+${notes}`;
+    dOutput.hidden = false;
+    dStatus.textContent = '';
+  });
+
+  dCopy.addEventListener('click', () => {
+    dTextarea.select();
+    const done = () => { dStatus.textContent = 'Copied! Paste it into an email or Slack message to your program lead.'; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(dTextarea.value).then(done).catch(()=>{ document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy'); done();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
